@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Projects (<span style="color: orange">BIG PUSH</span>) Monitoring  System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .toc {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .toc h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 10px;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+        
+        .toc li {
+            margin: 8px 0;
+        }
+        
+        .toc a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            padding: 30px;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #007bff;
+        }
+        
+        .section h3 {
+            color: #6c757d;
+            margin: 25px 0 15px 0;
+        }
+        
+        .section h4 {
+            color: #868e96;
+            margin: 20px 0 10px 0;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .section ul, .section ol {
+            margin: 15px 0 15px 30px;
+        }
+        
+        .section li {
+            margin: 8px 0;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .table th, .table td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .architecture-diagram {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .architecture-diagram pre {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.4;
+            text-align: left;
+            display: inline-block;
+        }
+        
+        .stakeholder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stakeholder-card {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .stakeholder-card h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .requirement-card {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #bbdefb;
+        }
+        
+        .requirement-card h4 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            background-color: #495057;
+            color: white;
+            margin-top: 50px;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                max-width: none;
+            }
+            
+            .header {
+                background: #495057 !important;
+            }
+            
+            .section {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+            
+            .toc {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Road Projects (<span style="color: orange">BIG PUSH</span>) Monitoring  System </h1>
+            <p>Comprehensive Digital Platform for Ghana's Road Infrastructure Monitoring</p>
+            <p>Product Requirements Document & System Architecture</p>
+        </div>
+
+        
+
+        <div class="section" id="implementation-roadmap">
+            <h2>Implementation Roadmap (6-Month Compressed Timeline)</h2>
+            
+            <div class="roadmap-container">
+                <h3>Phase 1: Foundation & Core Infrastructure (Month 1-2)</h3>
+                <div class="roadmap-timeline">
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Oct 27 - Nov 10, 2025</div>
+                        <div class="roadmap-task">Choice of Technology Stack and Core Infrastructure Setup </div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Nov 3 - Nov 17, 2025</div>
+                        <div class="roadmap-task">Basic microservices architecture implementation</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Nov 10 - Nov 24, 2025</div>
+                        <div class="roadmap-task">User authentication and authorization system</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Nov 17 - Dec 1, 2025</div>
+                        <div class="roadmap-task">Project management service development</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Nov 24 - Dec 8, 2025</div>
+                        <div class="roadmap-task">Basic web portal with essential features</div>
+                    </div>
+                </div>
+
+                <h3>Phase 2: Core Features Development (Month 2-3)</h3>
+                <div class="roadmap-timeline">
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Dec 1 - Dec 15, 2025</div>
+                        <div class="roadmap-task">Progress tracking functionality implementation</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Dec 8 - Dec 22, 2025</div>
+                        <div class="roadmap-task">Media management service with file upload</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Dec 15 - Dec 29, 2025</div>
+                        <div class="roadmap-task">Financial management service development</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Dec 22 - Jan 5, 2026</div>
+                        <div class="roadmap-task">Basic reporting and analytics features</div>
+                    </div>
+                </div>
+
+                <h3>Phase 3: Advanced Features & Mobile (Month 3-4)</h3>
+                <div class="roadmap-timeline">
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Dec 29 - Jan 12, 2026</div>
+                        <div class="roadmap-task">IPC management system implementation</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Jan 5 - Feb 5, 2026</div>
+                        <div class="roadmap-task">Basic Mobile application development and testing</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Jan 12 - Jan 26, 2026</div>
+                        <div class="roadmap-task">Advanced reporting and analytics dashboard</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Jan 19 - Feb 2, 2026</div>
+                        <div class="roadmap-task">External system integrations</div>
+                    </div>
+                </div>
+
+                <h3>Phase 4: Testing & Optimization (Month 4-5)</h3>
+                <div class="roadmap-timeline">
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Jan 26 - Feb 9, 2026</div>
+                        <div class="roadmap-task">Performance optimization and scaling</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Feb 2 - Feb 16, 2026</div>
+                        <div class="roadmap-task">Comprehensive testing and quality assurance</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Feb 9 - Feb 23, 2026</div>
+                        <div class="roadmap-task">System monitoring and maintenance setup</div>
+                    </div>
+                </div>
+
+                <h3>Phase 5: Deployment & Launch (Month 5-6)</h3>
+                <div class="roadmap-timeline">
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Mar 10 -  Apr 20 , 2026</div>
+                        <div class="roadmap-task">Full system deployment and go-live</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Apr 2 - Apr 9, 2026</div>
+                        <div class="roadmap-task">User training and change management</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Apr 2 - Apr 16, 2026</div>
+                        <div class="roadmap-task">Documentation and knowledge transfer/sharing</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-dates">Apr 30, 2026 and Beyond</div>
+                        <div class="roadmap-task">Continuous improvement and feature enhancements</div>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .roadmap-container {
+                    margin: 20px 0;
+                }
+                
+                .roadmap-timeline {
+                    margin: 15px 0;
+                    padding: 15px;
+                    background: #f8f9fa;
+                    border-radius: 8px;
+                    border-left: 4px solid #007bff;
+                }
+                
+                .roadmap-item {
+                    display: flex;
+                    align-items: center;
+                    margin: 10px 0;
+                    padding: 10px;
+                    background: white;
+                    border-radius: 6px;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                }
+                
+                .roadmap-dates {
+                    min-width: 180px;
+                    font-weight: bold;
+                    color: #007bff;
+                    margin-right: 20px;
+                    font-size: 0.9em;
+                }
+                
+                .roadmap-task {
+                    flex: 1;
+                    color: #333;
+                }
+                
+                .roadmap-container h3 {
+                    color: #2c3e50;
+                    border-bottom: 2px solid #3498db;
+                    padding-bottom: 5px;
+                    margin-top: 25px;
+                }
+            </style>
+        </div>
+
+        
+
+        <div class="footer">
+            <p>&copy; 2025 Road Projects Monitoring System - Ministry of Roads and Highways</p>
+            <p>Comprehensive Digital Platform for Road Infrastructure Management</p>
+        </div>
+    </div>
+</body>
+</html>

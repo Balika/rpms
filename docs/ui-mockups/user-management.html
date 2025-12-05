@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Road Project Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #e74c3c;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        /* User Stats */
+        .user-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .stat-card.success {
+            border-left-color: #27ae60;
+        }
+
+        .stat-card.warning {
+            border-left-color: #f39c12;
+        }
+
+        .stat-card.info {
+            border-left-color: #3498db;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .filter-select {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Users Table */
+        .users-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .users-table th {
+            background: #f8f9fa;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+        }
+
+        .users-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-avatar.field {
+            background: #3498db;
+        }
+
+        .user-avatar.regional {
+            background: #f39c12;
+        }
+
+        .user-avatar.admin {
+            background: #e74c3c;
+        }
+
+        .user-avatar.ministry {
+            background: #9b59b6;
+        }
+
+        .user-details h4 {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .role-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .role-field {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .role-regional {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .role-admin {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .role-ministry {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #e8f5e8;
+            color: #388e3c;
+        }
+
+        .status-inactive {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+        }
+
+        .action-btn:hover {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .action-btn.edit {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .action-btn.edit:hover {
+            background: #2980b9;
+        }
+
+        .action-btn.delete {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .action-btn.delete:hover {
+            background: #c0392b;
+        }
+
+        /* Role Hierarchy */
+        .role-hierarchy {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .hierarchy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 1.5rem;
+        }
+
+        .role-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .role-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .role-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .role-icon.field {
+            background: #3498db;
+        }
+
+        .role-icon.regional {
+            background: #f39c12;
+        }
+
+        .role-icon.admin {
+            background: #e74c3c;
+        }
+
+        .role-icon.ministry {
+            background: #9b59b6;
+        }
+
+        .role-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .role-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .role-permissions {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .role-permissions li {
+            padding: 0.25rem 0;
+            color: #666;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .role-permissions li i {
+            color: #27ae60;
+            font-size: 0.7rem;
+        }
+
+        .role-count {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        /* Create User Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .users-table {
+                font-size: 0.9rem;
+            }
+
+            .users-table th,
+            .users-table td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .user-actions {
+                flex-direction: column;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hierarchy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .users-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .user-actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-road"></i>
+                    RPMS User Management
+                </div>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>User Management</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="project-management.html">Projects</a></li>
+                <li><a href="progress-tracking.html">Progress</a></li>
+                <li><a href="financial-management.html">Financial</a></li>
+                <li><a href="reporting-analytics.html">Reports</a></li>
+                <li><a href="#" class="active">Users</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">User Management</h1>
+                    <p class="page-subtitle">Hierarchical access control system for Field Staff, Regional Managers, Agency Admins, and Ministry Officials</p>
+                </div>
+                <button class="btn btn-primary" onclick="openCreateModal()">
+                    <i class="fas fa-plus"></i>
+                    Add New User
+                </button>
+            </div>
+
+            <!-- User Stats -->
+            <div class="user-stats">
+                <div class="stat-card success">
+                    <div class="stat-icon" style="background: #27ae60;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">1,247</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon" style="background: #3498db;">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-value">1,189</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-icon" style="background: #f39c12;">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="stat-value">58</div>
+                    <div class="stat-label">Pending Approval</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e74c3c;">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Suspended Users</div>
+                </div>
+            </div>
+
+            <!-- Role Hierarchy -->
+            <div class="role-hierarchy">
+                <div class="section-header">
+                    <h3 class="section-title">Role Hierarchy & Permissions</h3>
+                </div>
+                <div class="hierarchy-grid">
+                    <div class="role-card">
+                        <div class="role-icon field">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <div class="role-title">Field Staff</div>
+                        <div class="role-description">Create and update projects within their scope</div>
+                        <ul class="role-permissions">
+                            <li><i class="fas fa-check"></i> Create projects</li>
+                            <li><i class="fas fa-check"></i> Update progress</li>
+                            <li><i class="fas fa-check"></i> Upload media</li>
+                            <li><i class="fas fa-check"></i> Basic reporting</li>
+                        </ul>
+                        <div class="role-count">856</div>
+                    </div>
+
+                    <div class="role-card">
+                        <div class="role-icon regional">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="role-title">Regional Managers</div>
+                        <div class="role-description">Oversee regional projects and staff</div>
+                        <ul class="role-permissions">
+                            <li><i class="fas fa-check"></i> Regional oversight</li>
+                            <li><i class="fas fa-check"></i> Staff management</li>
+                            <li><i class="fas fa-check"></i> Regional reports</li>
+                            <li><i class="fas fa-check"></i> Quality assurance</li>
+                        </ul>
+                        <div class="role-count">89</div>
+                    </div>
+
+                    <div class="role-card">
+                        <div class="role-icon admin">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="role-title">Agency Admins</div>
+                        <div class="role-description">Manage agency-wide operations and users</div>
+                        <ul class="role-permissions">
+                            <li><i class="fas fa-check"></i> User management</li>
+                            <li><i class="fas fa-check"></i> Agency reports</li>
+                            <li><i class="fas fa-check"></i> Policy implementation</li>
+                            <li><i class="fas fa-check"></i> Cross-regional coordination</li>
+                        </ul>
+                        <div class="role-count">45</div>
+                    </div>
+
+                    <div class="role-card">
+                        <div class="role-icon ministry">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="role-title">Ministry Officials</div>
+                        <div class="role-description">Full system access for oversight and coordination</div>
+                        <ul class="role-permissions">
+                            <li><i class="fas fa-check"></i> National monitoring</li>
+                            <li><i class="fas fa-check"></i> Strategic decisions</li>
+                            <li><i class="fas fa-check"></i> Cross-agency coordination</li>
+                            <li><i class="fas fa-check"></i> Government reporting</li>
+                        </ul>
+                        <div class="role-count">12</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">Role</label>
+                        <select class="filter-select">
+                            <option value="">All Roles</option>
+                            <option value="field">Field Staff</option>
+                            <option value="regional">Regional Manager</option>
+                            <option value="admin">Agency Admin</option>
+                            <option value="ministry">Ministry Official</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Agency</label>
+                        <select class="filter-select">
+                            <option value="">All Agencies</option>
+                            <option value="gha">Ghana Highway Authority</option>
+                            <option value="dur">Department of Urban Roads</option>
+                            <option value="dfr">Department of Feeder Roads</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Status</label>
+                        <select class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Region</label>
+                        <select class="filter-select">
+                            <option value="">All Regions</option>
+                            <option value="greater-accra">Greater Accra</option>
+                            <option value="ashanti">Ashanti</option>
+                            <option value="western">Western</option>
+                            <option value="northern">Northern</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-filter"></i>
+                        Apply Filters
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-download"></i>
+                        Export Users
+                    </button>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="users-section">
+                <div class="section-header">
+                    <h3 class="section-title">User Directory</h3>
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-upload"></i>
+                            Import Users
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Add User
+                        </button>
+                    </div>
+                </div>
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Agency</th>
+                            <th>Region</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar field">JD</div>
+                                    <div class="user-details">
+                                        <h4>John Doe</h4>
+                                        <p>john.doe@gha.gov.gh</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="role-badge role-field">Field Staff</span></td>
+                            <td>Ghana Highway Authority</td>
+                            <td>Greater Accra</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>2 hours ago</td>
+                            <td>
+                                <div class="user-actions">
+                                    <a href="#" class="action-btn edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="#" class="action-btn" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="#" class="action-btn delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar regional">JS</div>
+                                    <div class="user-details">
+                                        <h4>Jane Smith</h4>
+                                        <p>jane.smith@dur.gov.gh</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="role-badge role-regional">Regional Manager</span></td>
+                            <td>Department of Urban Roads</td>
+                            <td>Ashanti</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>1 day ago</td>
+                            <td>
+                                <div class="user-actions">
+                                    <a href="#" class="action-btn edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="#" class="action-btn" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="#" class="action-btn delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar admin">MJ</div>
+                                    <div class="user-details">
+                                        <h4>Mike Johnson</h4>
+                                        <p>mike.johnson@dfr.gov.gh</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="role-badge role-admin">Agency Admin</span></td>
+                            <td>Department of Feeder Roads</td>
+                            <td>Northern</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>3 hours ago</td>
+                            <td>
+                                <div class="user-actions">
+                                    <a href="#" class="action-btn edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="#" class="action-btn" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="#" class="action-btn delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar ministry">SW</div>
+                                    <div class="user-details">
+                                        <h4>Sarah Wilson</h4>
+                                        <p>sarah.wilson@mrh.gov.gh</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="role-badge role-ministry">Ministry Official</span></td>
+                            <td>Ministry of Roads & Highways</td>
+                            <td>All Regions</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>30 minutes ago</td>
+                            <td>
+                                <div class="user-actions">
+                                    <a href="#" class="action-btn edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="#" class="action-btn" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="#" class="action-btn delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar field">AB</div>
+                                    <div class="user-details">
+                                        <h4>Alex Brown</h4>
+                                        <p>alex.brown@gha.gov.gh</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="role-badge role-field">Field Staff</span></td>
+                            <td>Ghana Highway Authority</td>
+                            <td>Western</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>Never</td>
+                            <td>
+                                <div class="user-actions">
+                                    <a href="#" class="action-btn edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="#" class="action-btn" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="#" class="action-btn delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create User Modal -->
+    <div class="modal" id="createModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New User</h3>
+                <button class="modal-close" onclick="closeCreateModal()">&times;</button>
+            </div>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-input" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-input" placeholder="Enter last name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Role</label>
+                        <select class="form-input" required>
+                            <option value="">Select Role</option>
+                            <option value="field">Field Staff</option>
+                            <option value="regional">Regional Manager</option>
+                            <option value="admin">Agency Admin</option>
+                            <option value="ministry">Ministry Official</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Agency</label>
+                        <select class="form-input" required>
+                            <option value="">Select Agency</option>
+                            <option value="gha">Ghana Highway Authority</option>
+                            <option value="dur">Department of Urban Roads</option>
+                            <option value="dfr">Department of Feeder Roads</option>
+                            <option value="mrh">Ministry of Roads & Highways</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Region</label>
+                        <select class="form-input">
+                            <option value="">Select Region</option>
+                            <option value="greater-accra">Greater Accra</option>
+                            <option value="ashanti">Ashanti</option>
+                            <option value="western">Western</option>
+                            <option value="northern">Northern</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" placeholder="Enter phone number">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeCreateModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openCreateModal() {
+            document.getElementById('createModal').classList.add('active');
+        }
+
+        function closeCreateModal() {
+            document.getElementById('createModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('createModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCreateModal();
+            }
+        });
+
+        // Form submission
+        document.querySelector('#createModal form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('User created successfully!');
+            closeCreateModal();
+        });
+    </script>
+</body>
+</html>

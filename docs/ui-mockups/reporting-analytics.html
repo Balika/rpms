@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporting & Analytics - Road Project Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #e74c3c;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        /* Report Filters */
+        .report-filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .filter-select {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Analytics Dashboard */
+        .analytics-dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .chart-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chart-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .chart-btn:hover,
+        .chart-btn.active {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .kpi-card.success {
+            border-left-color: #27ae60;
+        }
+
+        .kpi-card.warning {
+            border-left-color: #f39c12;
+        }
+
+        .kpi-card.info {
+            border-left-color: #3498db;
+        }
+
+        .kpi-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Report Types */
+        .report-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .report-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .report-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .report-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .report-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-description {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .report-body {
+            padding: 1.5rem;
+        }
+
+        .report-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .report-features li {
+            padding: 0.5rem 0;
+            color: #666;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .report-features li i {
+            color: #27ae60;
+            font-size: 0.8rem;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .report-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .report-btn:hover {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .report-btn.primary {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .report-btn.primary:hover {
+            background: #c0392b;
+        }
+
+        /* Performance Metrics */
+        .performance-metrics {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .metrics-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .metrics-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 1.5rem;
+        }
+
+        .metric-item {
+            text-align: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+
+        .metric-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .metric-change {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+
+        .metric-change.positive {
+            color: #27ae60;
+        }
+
+        .metric-change.negative {
+            color: #e74c3c;
+        }
+
+        /* Agency Comparison */
+        .agency-comparison {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .comparison-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 1.5rem;
+        }
+
+        .agency-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .agency-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .agency-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .agency-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .agency-logo.gha {
+            background: #e74c3c;
+        }
+
+        .agency-logo.dur {
+            background: #3498db;
+        }
+
+        .agency-logo.dfr {
+            background: #27ae60;
+        }
+
+        .agency-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .agency-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .analytics-dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .report-types {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .agency-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-road"></i>
+                    RPMS Reporting & Analytics
+                </div>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Reporting & Analytics</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="project-management.html">Projects</a></li>
+                <li><a href="progress-tracking.html">Progress</a></li>
+                <li><a href="financial-management.html">Financial</a></li>
+                <li><a href="#" class="active">Reports</a></li>
+                <li><a href="user-management.html">Users</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Reporting & Analytics</h1>
+                    <p class="page-subtitle">Advanced reporting capabilities with interactive dashboards and strategic insights</p>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-download"></i>
+                        Export All
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Generate Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Report Filters -->
+            <div class="report-filters">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">Report Type</label>
+                        <select class="filter-select">
+                            <option value="">All Reports</option>
+                            <option value="project">Project Reports</option>
+                            <option value="financial">Financial Reports</option>
+                            <option value="progress">Progress Reports</option>
+                            <option value="performance">Performance Reports</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Agency</label>
+                        <select class="filter-select">
+                            <option value="">All Agencies</option>
+                            <option value="gha">Ghana Highway Authority</option>
+                            <option value="dur">Department of Urban Roads</option>
+                            <option value="dfr">Department of Feeder Roads</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Date Range</label>
+                        <select class="filter-select">
+                            <option value="">All Time</option>
+                            <option value="last-month">Last Month</option>
+                            <option value="last-quarter">Last Quarter</option>
+                            <option value="last-year">Last Year</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Region</label>
+                        <select class="filter-select">
+                            <option value="">All Regions</option>
+                            <option value="greater-accra">Greater Accra</option>
+                            <option value="ashanti">Ashanti</option>
+                            <option value="western">Western</option>
+                            <option value="northern">Northern</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-filter"></i>
+                        Apply Filters
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-chart-bar"></i>
+                        Generate Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card success">
+                    <div class="kpi-icon" style="background: #27ae60;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="kpi-value">85%</div>
+                    <div class="kpi-label">Overall Performance</div>
+                </div>
+                <div class="kpi-card info">
+                    <div class="kpi-icon" style="background: #3498db;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="kpi-value">92%</div>
+                    <div class="kpi-label">On-Time Delivery</div>
+                </div>
+                <div class="kpi-card warning">
+                    <div class="kpi-icon" style="background: #f39c12;">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="kpi-value">78%</div>
+                    <div class="kpi-label">Budget Utilization</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background: #e74c3c;">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="kpi-value">4.2</div>
+                    <div class="kpi-label">Quality Rating</div>
+                </div>
+            </div>
+
+            <!-- Analytics Dashboard -->
+            <div class="analytics-dashboard">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Project Performance Trends</div>
+                        <div class="chart-actions">
+                            <button class="chart-btn active">Monthly</button>
+                            <button class="chart-btn">Quarterly</button>
+                            <button class="chart-btn">Yearly</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Agency Performance</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="agencyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Types -->
+            <div class="report-types">
+                <div class="report-card">
+                    <div class="report-header">
+                        <div class="report-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="report-title">Project Status Report</div>
+                        <div class="report-description">Comprehensive overview of all projects across agencies</div>
+                    </div>
+                    <div class="report-body">
+                        <ul class="report-features">
+                            <li><i class="fas fa-check"></i> Project completion status</li>
+                            <li><i class="fas fa-check"></i> Timeline tracking</li>
+                            <li><i class="fas fa-check"></i> Resource allocation</li>
+                            <li><i class="fas fa-check"></i> Risk assessment</li>
+                        </ul>
+                        <div class="report-actions">
+                            <a href="#" class="report-btn">
+                                <i class="fas fa-eye"></i>
+                                Preview
+                            </a>
+                            <a href="#" class="report-btn primary">
+                                <i class="fas fa-download"></i>
+                                Generate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <div class="report-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="report-title">Financial Summary</div>
+                        <div class="report-description">Detailed financial analysis and budget tracking</div>
+                    </div>
+                    <div class="report-body">
+                        <ul class="report-features">
+                            <li><i class="fas fa-check"></i> Budget utilization</li>
+                            <li><i class="fas fa-check"></i> Cost analysis</li>
+                            <li><i class="fas fa-check"></i> IPC tracking</li>
+                            <li><i class="fas fa-check"></i> ROI metrics</li>
+                        </ul>
+                        <div class="report-actions">
+                            <a href="#" class="report-btn">
+                                <i class="fas fa-eye"></i>
+                                Preview
+                            </a>
+                            <a href="#" class="report-btn primary">
+                                <i class="fas fa-download"></i>
+                                Generate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="report-title">Progress Analytics</div>
+                        <div class="report-description">Progress tracking and performance metrics</div>
+                    </div>
+                    <div class="report-body">
+                        <ul class="report-features">
+                            <li><i class="fas fa-check"></i> Progress trends</li>
+                            <li><i class="fas fa-check"></i> Milestone tracking</li>
+                            <li><i class="fas fa-check"></i> Quality metrics</li>
+                            <li><i class="fas fa-check"></i> Performance indicators</li>
+                        </ul>
+                        <div class="report-actions">
+                            <a href="#" class="report-btn">
+                                <i class="fas fa-eye"></i>
+                                Preview
+                            </a>
+                            <a href="#" class="report-btn primary">
+                                <i class="fas fa-download"></i>
+                                Generate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <div class="report-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="report-title">Resource Utilization</div>
+                        <div class="report-description">Human resource and equipment utilization analysis</div>
+                    </div>
+                    <div class="report-body">
+                        <ul class="report-features">
+                            <li><i class="fas fa-check"></i> Staff allocation</li>
+                            <li><i class="fas fa-check"></i> Equipment usage</li>
+                            <li><i class="fas fa-check"></i> Productivity metrics</li>
+                            <li><i class="fas fa-check"></i> Efficiency analysis</li>
+                        </ul>
+                        <div class="report-actions">
+                            <a href="#" class="report-btn">
+                                <i class="fas fa-eye"></i>
+                                Preview
+                            </a>
+                            <a href="#" class="report-btn primary">
+                                <i class="fas fa-download"></i>
+                                Generate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="performance-metrics">
+                <div class="metrics-header">
+                    <h3 class="metrics-title">Performance Metrics</h3>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-icon" style="background: #e74c3c;">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="metric-value">3.2</div>
+                        <div class="metric-label">Avg. Completion Time (months)</div>
+                        <div class="metric-change positive">
+                            <i class="fas fa-arrow-down"></i>
+                            -15% from last year
+                        </div>
+                    </div>
+
+                    <div class="metric-item">
+                        <div class="metric-icon" style="background: #27ae60;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="metric-value">94%</div>
+                        <div class="metric-label">Quality Score</div>
+                        <div class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +3% improvement
+                        </div>
+                    </div>
+
+                    <div class="metric-item">
+                        <div class="metric-icon" style="background: #3498db;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="metric-value">88%</div>
+                        <div class="metric-label">On-Time Delivery</div>
+                        <div class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +5% improvement
+                        </div>
+                    </div>
+
+                    <div class="metric-item">
+                        <div class="metric-icon" style="background: #f39c12;">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="metric-value">92%</div>
+                        <div class="metric-label">Budget Accuracy</div>
+                        <div class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +2% improvement
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agency Comparison -->
+            <div class="agency-comparison">
+                <div class="comparison-header">
+                    <h3 class="comparison-title">Agency Performance Comparison</h3>
+                </div>
+                <div class="comparison-grid">
+                    <div class="agency-card">
+                        <div class="agency-header">
+                            <div class="agency-logo gha">GHA</div>
+                            <div class="agency-name">Ghana Highway Authority</div>
+                        </div>
+                        <div class="agency-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">89%</div>
+                                <div class="stat-label">Performance</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">92%</div>
+                                <div class="stat-label">On-Time</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">₵1.2B</div>
+                                <div class="stat-label">Budget Used</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">156</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agency-card">
+                        <div class="agency-header">
+                            <div class="agency-logo dur">DUR</div>
+                            <div class="agency-name">Department of Urban Roads</div>
+                        </div>
+                        <div class="agency-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">76%</div>
+                                <div class="stat-label">Performance</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">On-Time</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">₵890M</div>
+                                <div class="stat-label">Budget Used</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">134</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agency-card">
+                        <div class="agency-header">
+                            <div class="agency-logo dfr">DFR</div>
+                            <div class="agency-name">Department of Feeder Roads</div>
+                        </div>
+                        <div class="agency-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">82%</div>
+                                <div class="stat-label">Performance</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">88%</div>
+                                <div class="stat-label">On-Time</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">₵310M</div>
+                                <div class="stat-label">Budget Used</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">52</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Performance Chart
+        const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(performanceCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Project Completion Rate',
+                    data: [75, 78, 82, 85, 87, 89],
+                    borderColor: '#e74c3c',
+                    backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                    tension: 0.4
+                }, {
+                    label: 'Budget Utilization',
+                    data: [65, 68, 72, 75, 78, 82],
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    tension: 0.4
+                }, {
+                    label: 'Quality Score',
+                    data: [88, 89, 91, 92, 93, 94],
+                    borderColor: '#27ae60',
+                    backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // Agency Chart
+        const agencyCtx = document.getElementById('agencyChart').getContext('2d');
+        new Chart(agencyCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['GHA', 'DUR', 'DFR'],
+                datasets: [{
+                    data: [89, 76, 82],
+                    backgroundColor: ['#e74c3c', '#3498db', '#27ae60'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        // Chart button interactions
+        document.querySelectorAll('.chart-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.chart-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

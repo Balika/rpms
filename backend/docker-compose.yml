@@ -1,0 +1,133 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: rpms-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rpms
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./shared/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: rpms-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: ./app/api-gateway/Dockerfile
+    container_name: rpms-api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - PROJECT_SERVICE_URL=http://project-monitoring-service:8001
+      - USER_SERVICE_URL=http://user-service:8002
+      - MEDIA_SERVICE_URL=http://media-service:8003
+      - FINANCIAL_SERVICE_URL=http://financial-service:8004
+      - CORS_ORIGINS=http://localhost:3000,http://localhost:3001
+    depends_on:
+      - project-monitoring-service
+      - user-service
+      - media-service
+      - financial-service
+
+  project-monitoring-service:
+    build:
+      context: .
+      dockerfile: ./app/project-monitoring-service/Dockerfile
+    container_name: rpms-project-service
+    ports:
+      - "8001:8001"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/rpms
+      - REDIS_URL=redis://redis:6379
+      - CORS_ORIGINS=http://localhost:3000
+      - DEBUG=true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+
+  user-service:
+    build:
+      context: .
+      dockerfile: ./app/user-service/Dockerfile
+    container_name: rpms-user-service
+    ports:
+      - "8002:8002"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/rpms
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET_KEY=your-secret-key-change-in-production
+      - CORS_ORIGINS=http://localhost:3000
+      - DEBUG=true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  media-service:
+    build:
+      context: .
+      dockerfile: ./app/media-service/Dockerfile
+    container_name: rpms-media-service
+    ports:
+      - "8003:8003"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/rpms
+      - MEDIA_STORAGE_PATH=/app/storage
+      - MAX_FILE_SIZE=104857600
+      - CORS_ORIGINS=http://localhost:3000
+    volumes:
+      - media_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  financial-service:
+    build:
+      context: .
+      dockerfile: ./app/financial-service/Dockerfile
+    container_name: rpms-financial-service
+    ports:
+      - "8004:8004"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/rpms
+      - REDIS_URL=redis://redis:6379
+      - CORS_ORIGINS=http://localhost:3000
+      - DEBUG=true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
+  media_storage:
+

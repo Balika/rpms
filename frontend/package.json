@@ -1,0 +1,50 @@
+{
+  "name": "rpms-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
+    "@iconify/icons-solar": "^1.2.3",
+    "@iconify/react": "^6.0.0",
+    "@tanstack/react-query": "^5.67.0",
+    "@types/node": "^20",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "axios": "^1.10.0",
+    "chart.js": "^4.5.1",
+    "clsx": "^2.1.0",
+    "framer-motion": "^12.23.24",
+    "jspdf": "^3.0.1",
+    "lucide-react": "^0.542.0",
+    "next": "^15.5.2",
+    "peer": "^1.0.2",
+    "postcss": "^8.4.49",
+    "quill": "^2.0.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.2",
+    "react-hot-toast": "^2.5.2",
+    "tailwindcss": "^3.4.1",
+    "zod": "^4.0.15",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.56.0",
+    "eslint-config-next": "^15.0.0",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.3"
+  }
+}
